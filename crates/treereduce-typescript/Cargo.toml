@@ -2,7 +2,12 @@
 name = "treereduce-typescript"
 description = "Fast, parallel, syntax-aware program reducer for TypeScript"
 version = "0.4.0"
-keywords = ["program-reducer", "minimization", "test-case-reduction", "typescript"]
+keywords = [
+  "program-reducer",
+  "minimization",
+  "test-case-reduction",
+  "typescript",
+]
 edition = "2021"
 authors = ["Langston Barrett <langston.barrett@gmail.com>"]
 license = "MIT"
