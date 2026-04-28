@@ -561,10 +561,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "tree-sitter-bash"
+version = "0.25.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e5ec769279cc91b561d3df0d8a5deb26b0ad40d183127f409494d6d8fc53062"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "tree-sitter-c"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a9b2eb57a55fed6b00812912e730b7a275cf4fe98bfd6a5d76263d4438371728"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-c-sharp"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67f06accca7b45351758663b8215089e643d53bd9a660ce0349314263737fcb0"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-cpp"
+version = "0.23.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df2196ea9d47b4ab4a31b9297eaa5a5d19a0b121dceb9f118f6790ad0ab94743"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -577,6 +607,46 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a48463b62ae47dbcf230e38a1c2173fbe1c4b20c84030fbd17fbb5124aa05266"
 dependencies = [
  "tree-sitter",
+]
+
+[[package]]
+name = "tree-sitter-elixir"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e45d444647b4fd53d8fd32474c1b8bedc1baa22669ce3a78d083e365fa9a2d3f"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-erlang"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2091cce4eda19c03d77928c608ac6617445a6a25691dde1e93ac0102467a6be"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-go"
+version = "0.25.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c8560a4d2f835cc0d4d2c2e03cbd0dde2f6114b43bc491164238d333e28b16ea"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-haskell"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "977c51e504548cba13fc27cb5a2edab2124cf6716a1934915d07ab99523b05a4"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
 ]
 
 [[package]]
@@ -600,6 +670,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tree-sitter-julia"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4144731a178812ee867619b1e98b3b91e54c1652304b26e5ebe3175b701de323"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "tree-sitter-language"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -616,10 +696,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "tree-sitter-ocaml"
+version = "0.24.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d19db582b3855f56b5f9ec484170fbfb9ee60b938ec7720d76d2ee788e8b640"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-php"
+version = "0.24.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d8c17c3ab69052c5eeaa7ff5cd972dd1bc25d1b97ee779fec391ad3b5df5592"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-python"
+version = "0.25.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6bf85fd39652e740bf60f46f4cda9492c3a9ad75880575bf14960f775cb74a1c"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-r"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "429133cbda9f8a46e03ef3aae6abb6c3d22875f8585cad472138101bfd517255"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-ruby"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be0484ea4ef6bb9c575b4fdabde7e31340a8d2dbc7d52b321ac83da703249f95"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "tree-sitter-rust"
 version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "439e577dbe07423ec2582ac62c7531120dbfccfa6e5f92406f93dd271a120e45"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-scala"
+version = "0.24.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7516aeb3d1f40ede8e3045b163e86993b3434514dd06c34c0b75e782d9a0b251"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -640,6 +780,26 @@ name = "tree-sitter-swift"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4ef216011c3e3df4fa864736f347cb8d509b1066cf0c8549fb1fd81ac9832e59"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-typescript"
+version = "0.23.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c5f76ed8d947a75cc446d5fccd8b602ebf0cde64ccf2ffa434d873d7a575eff"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "tree-sitter-zig"
+version = "1.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab11fc124851b0db4dd5e55983bbd9631192e93238389dcd44521715e5d53e28"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -671,11 +831,74 @@ dependencies = [
 ]
 
 [[package]]
+name = "treereduce-bash"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-bash",
+ "treereduce",
+]
+
+[[package]]
 name = "treereduce-c"
 version = "0.4.1"
 dependencies = [
  "anyhow",
  "tree-sitter-c",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-cpp"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-cpp",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-csharp"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-c-sharp",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-elixir"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-elixir",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-erlang"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-erlang",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-go"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-go",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-haskell"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-haskell",
  "treereduce",
 ]
 
@@ -698,6 +921,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "treereduce-julia"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-julia",
+ "treereduce",
+]
+
+[[package]]
 name = "treereduce-lua"
 version = "0.4.1"
 dependencies = [
@@ -707,11 +939,65 @@ dependencies = [
 ]
 
 [[package]]
+name = "treereduce-ocaml"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-ocaml",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-php"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-php",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-python"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-python",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-r"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-r",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-ruby"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-ruby",
+ "treereduce",
+]
+
+[[package]]
 name = "treereduce-rust"
 version = "0.4.1"
 dependencies = [
  "anyhow",
  "tree-sitter-rust",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-scala"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-scala",
  "treereduce",
 ]
 
@@ -730,6 +1016,24 @@ version = "0.4.1"
 dependencies = [
  "anyhow",
  "tree-sitter-swift",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-typescript"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-typescript",
+ "treereduce",
+]
+
+[[package]]
+name = "treereduce-zig"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "tree-sitter-zig",
  "treereduce",
 ]
 

@@ -154,7 +154,7 @@ pub struct Args {
     )]
     pub inherit_stdout: bool,
 
-    /// Don't silence the stdout of the interestingness check
+    /// Don't silence the stderr of the interestingness check
     #[arg(
         help_heading = "Interestingness check options",
         long,

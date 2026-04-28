@@ -1,13 +1,29 @@
 [workspace]
 members = [
   "crates/treereduce",
+  "crates/treereduce-bash",
   "crates/treereduce-c",
+  "crates/treereduce-cpp",
+  "crates/treereduce-csharp",
+  "crates/treereduce-elixir",
+  "crates/treereduce-erlang",
+  "crates/treereduce-go",
+  "crates/treereduce-haskell",
   "crates/treereduce-java",
   "crates/treereduce-javascript",
+  "crates/treereduce-julia",
   "crates/treereduce-lua",
+  "crates/treereduce-ocaml",
+  "crates/treereduce-php",
+  "crates/treereduce-python",
+  "crates/treereduce-r",
+  "crates/treereduce-ruby",
   "crates/treereduce-rust",
+  "crates/treereduce-scala",
   "crates/treereduce-souffle",
   "crates/treereduce-swift",
+  "crates/treereduce-typescript",
+  "crates/treereduce-zig",
 ]
 
 # https://nnethercote.github.io/perf-book/build-configuration.html

@@ -1,0 +1,19 @@
+[package]
+name = "treereduce-ocaml"
+description = "Fast, parallel, syntax-aware program reducer for OCaml"
+version = "0.4.0"
+keywords = ["program-reducer", "minimization", "test-case-reduction", "ocaml"]
+edition = "2021"
+authors = ["Langston Barrett <langston.barrett@gmail.com>"]
+license = "MIT"
+readme = "../../README.md"
+homepage = "https://github.com/langston-barrett/treereduce"
+repository = "https://github.com/langston-barrett/treereduce"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1"
+treereduce = { workspace = true }
+tree-sitter-ocaml = "0.24"
