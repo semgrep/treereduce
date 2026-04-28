@@ -650,7 +650,10 @@ pub fn treereduce_multi_pass<T: Clone + Check + Debug + Send + Sync + 'static>(
         // even when the inner per-edit guard let each edit through. Keep
         // `orig` at its pre-pass value and stop.
         if parsed_tree.root_node().has_error() && !orig.tree.root_node().has_error() {
-            warn!("Edits from pass {} introduced parse errors, stopping reduction", passes_done + 1);
+            warn!(
+                "Edits from pass {} introduced parse errors, stopping reduction",
+                passes_done + 1
+            );
             break;
         }
         orig = Original::new(parsed_tree, new_src);
