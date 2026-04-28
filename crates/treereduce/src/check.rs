@@ -71,6 +71,8 @@ impl CmdCheck {
         timeout: Option<Duration>,
     ) -> Self {
         let temp_dir_path: Option<PathBuf> = temp_dir.as_ref().map(From::from);
+        debug!("CmdCheck: inherit_stdout={}, inherit_stderr={}", inherit_stdout, inherit_stderr);
+        debug!("CmdCheck: cmd={:?} args={:?}", cmd, args);
         CmdCheck {
             needs_file: args.iter().any(|s| is_marker(s)),
             temp_dir: temp_dir_path.unwrap_or_else(std::env::temp_dir),

@@ -9,7 +9,7 @@ use std::sync::{Condvar, Mutex, RwLock, TryLockError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use tracing::{debug, debug_span, info};
+use tracing::{debug, debug_span, info, warn};
 use tree_sitter::{Node, Tree};
 use tree_sitter_edit::render;
 
@@ -308,15 +308,19 @@ where
             // let s = std::str::from_utf8(&rendered).unwrap();
             // eprintln!("{}", s);
 
-            // TODO(lb): Don't introduce parse errors
-            // let reparsed = self.parse(&rendered);
-            // assert!({
-            //     if reparsed.root_node().has_error() {
-            //         self.orig.tree.root_node().has_error()
-            //     } else {
-            //         true
-            //     }
-            // });
+            // Don't introduce parse errors - skip this reduction if it creates invalid syntax
+            let reparsed = self._parse(&rendered);
+            if reparsed.root_node().has_error() && !self.orig.tree.root_node().has_error() {
+                debug!(
+                    event = "parse_error",
+                    id = id,
+                    kind = kind,
+                    priority = priority,
+                    "Skipping {} - introduces parse error",
+                    ptask
+                );
+                return Ok(Interesting::No);
+            }
 
             // Wait for the process to finish, exit early (try this reduction again)
             // if another thread beat us to it.
@@ -636,12 +640,20 @@ pub fn treereduce_multi_pass<T: Clone + Check + Debug + Send + Sync + 'static>(
         );
         let pass_start = Instant::now();
 
-        let (new, edits) = treereduce(node_types, orig, conf)?;
-        orig = new;
+        let (returned_orig, edits) = treereduce(node_types, orig, conf)?;
+        orig = returned_orig;
         let mut new_src = Vec::new();
         render(&mut new_src, &orig.tree, orig.text.as_slice(), &edits)?;
         let text = std::str::from_utf8(&new_src)?.to_string();
-        orig = Original::new(parse(&language, &text), new_src);
+        let parsed_tree = parse(&language, &text);
+        // Reject this pass if the rendered edits combine to break syntax,
+        // even when the inner per-edit guard let each edit through. Keep
+        // `orig` at its pre-pass value and stop.
+        if parsed_tree.root_node().has_error() && !orig.tree.root_node().has_error() {
+            warn!("Edits from pass {} introduced parse errors, stopping reduction", passes_done + 1);
+            break;
+        }
+        orig = Original::new(parsed_tree, new_src);
 
         passes_done += 1;
         let pass_stats = stats::Pass {
