@@ -1,21 +1,78 @@
 name: release
+
 on:
   push:
     branches:
     - release*
     tags:
-    - v*
-  pull_request:
-    paths: [".github/workflows/release.yml"]
+    - 'v*'
   workflow_dispatch:
 
 jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            runner: ubuntu-latest
+          - target: aarch64-unknown-linux-musl
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+    - uses: actions/checkout@v5
+
+    - name: Install musl tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y musl-tools
+        rustup target add ${{ matrix.target }}
+
+    - uses: Swatinem/rust-cache@f13886b937689c021905a6b90929199931d60db1
+      with:
+        key: ${{ matrix.target }}
+
+    - name: Build static binaries
+      run: make static TARGET=${{ matrix.target }}
+
+    - name: Package binaries
+      run: |
+        mkdir -p dist
+        cd target/${{ matrix.target }}/release
+        for bin in treereduce-*; do
+          # Skip files like .d, .rlib, etc.
+          [ -x "$bin" ] && [ ! -d "$bin" ] || continue
+          out="../../../dist/${bin}-${{ matrix.target }}.gz"
+          gzip -c "$bin" > "$out"
+          (cd ../../../dist && sha256sum "${bin}-${{ matrix.target }}.gz" \
+            > "${bin}-${{ matrix.target }}.gz.sha256")
+        done
+        ls -la ../../../dist
+
+    - uses: actions/upload-artifact@v5
+      with:
+        name: binaries-${{ matrix.target }}
+        path: dist/
+        if-no-files-found: error
+
   release:
-    uses: langston-barrett/gha/.github/workflows/rust-release.yml@7c0b05df2a8448a462b987298e62bf8f61776fef
-    with:
-      changelog: doc/changelog.md
-      publish: ${{ startsWith(github.ref, 'refs/tags/v') }}
-    secrets:
-      crates-io-token: ${{ secrets.CRATES_IO_TOKEN }}
-    permissions:
-      contents: write
+    needs: build
+    runs-on: ubuntu-latest
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+    - uses: actions/download-artifact@v5
+      with:
+        path: dist/
+        merge-multiple: true
+
+    - name: List artifacts
+      run: ls -la dist/
+
+    - uses: ncipollo/release-action@v1
+      with:
+        artifacts: "dist/*"
+        artifactErrorsFailBuild: true
+        body: |
+          Internal release. See [changelog.md](https://github.com/semgrep/treereduce/blob/main/doc/changelog.md).
+        draft: true
+        token: ${{ secrets.GITHUB_TOKEN }}

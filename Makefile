@@ -10,6 +10,16 @@ CARGO_FLAGS =
 RS = $(shell find . -name "*.rs")
 TOML = $(shell find . -name "*.toml")
 
+# Languages that ship as released binaries. Edit this list to change
+# the matrix used by `make static` and the release workflow.
+LANGS = bash c cpp csharp elixir erlang go haskell java javascript julia \
+        lua ocaml php python r ruby rust scala souffle swift typescript zig
+LANG_BIN_FLAGS = $(foreach l,$(LANGS),--bin treereduce-$(l))
+
+# Override on the command line for cross-compilation, e.g.
+# `make static TARGET=aarch64-unknown-linux-musl`.
+TARGET ?= x86_64-unknown-linux-musl
+
 .PHONY: all
 .DEFAULT: all
 all: build fmt lint test
@@ -23,20 +33,14 @@ build:
 	$(CARGO) $(CARGO_FLAGS) build --examples
 
 # requires: apt-get install -y musl-tools
-# requires: rustup target add x86_64-unknown-linux-musl
+# requires: rustup target add $(TARGET)
 .PHONY: static
 static:
 	$(CARGO) build $(CARGO_FLAGS) \
-	  --bin treereduce-c \
-	  --bin treereduce-java \
-	  --bin treereduce-javascript \
-	  --bin treereduce-lua \
-	  --bin treereduce-rust \
-	  --bin treereduce-souffle \
-	  --bin treereduce-swift \
+	  $(LANG_BIN_FLAGS) \
 	  --locked \
 	  --release \
-	  --target=x86_64-unknown-linux-musl
+	  --target=$(TARGET)
 
 .PHONY: check
 check:
